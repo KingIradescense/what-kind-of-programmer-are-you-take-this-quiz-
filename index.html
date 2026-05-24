@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What Kind of Programmer Are You?</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="desktop">
+    <div class="window">
+      <div class="title-bar">
+        <span class="title-bar-icon">&#128187;</span>
+        <span class="title-bar-text">What Kind of Programmer Are You?</span>
+        <div class="title-bar-controls">
+          <button class="title-btn minimize" title="Minimize">&#8211;</button>
+          <button class="title-btn maximize" title="Maximize">&#9633;</button>
+          <button class="title-btn close" title="Close" id="close-btn">&#10005;</button>
+        </div>
+      </div>
+      <div class="window-body">
+        <div id="quiz-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="close-dialog" class="dialog-overlay" hidden>
+    <div class="dialog-window">
+      <div class="title-bar">
+        <span class="title-bar-text">Programmer Archetype Quiz</span>
+      </div>
+      <div class="dialog-body">
+        <span class="dialog-icon">&#9888;</span>
+        <p>You can't leave. Not until you know what you are.</p>
+      </div>
+      <div class="dialog-buttons">
+        <button class="xp-btn" id="dialog-ok">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+  <script>
+    document.getElementById('close-btn').addEventListener('click', () => {
+      document.getElementById('close-dialog').hidden = false;
+    });
+    document.getElementById('dialog-ok').addEventListener('click', () => {
+      document.getElementById('close-dialog').hidden = true;
+    });
+  </script>
+</body>
+</html>
